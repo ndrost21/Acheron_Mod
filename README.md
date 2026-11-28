@@ -9,9 +9,13 @@ In standard Acheron, checking your map requires pressing <kbd>M</kbd> or clickin
 ## ✨ Features
 
 - **Live Auto-Update**: Renders your current position, revealed rooms, stairs, hunters, shrines, and shops on every step without pressing <kbd>M</kbd>.
+- **Live Inventory Table**: Shows your equipped weapon, armour, trinkets, active buffs, and usable items with exact quantities and effects right alongside the map. Toggle on/off anytime with <kbd>🎒 Inv</kbd>.
+- **Combat Hit Forecasting & Kill Warnings**:
+  - **In-Button Predictions**: Strike, Wild Swing, Finisher, and Bomb action buttons dynamically show expected damage (`~8 dmg`) and flash lethal warnings (`💀 KILL`) right on the button!
+  - **Companion Forecast Card**: During combat, an on-screen forecast card reveals enemy HP, intent, resistances, hit chances, damage ranges, and hits needed to defeat the foe.
 - **Dual Display Modes**:
   - **Desktop Sidebar Mode ($\ge$ 960px)**: Docks neatly to the right of the game column, keeping dungeon text and movement controls completely unobstructed.
-  - **Floating HUD Mode**: Collapsible, draggable mini-map widget for compact windows or custom placement.
+  - **Floating HUD Mode**: Collapsible, draggable companion HUD widget for compact windows or custom placement.
 - **Native Theme Integration**: Reads the game's active CSS variables (`--bone`, `--room`, `--floor-1`–`--floor-7`, `--rock`, etc.) to automatically match any game theme (*Pocket*, *Phosphor*, *Jumbotron*, *Bloodsport*, *Brass*) and day/night mode.
 - **Distance Measurement**: Click any tile to place a pin and instantly see the exact step distance and cardinal directions (`"5 steps (3 East, 2 South)"`).
 - **Zoom & Pan**: Switch between `Fit` (auto-scale), `1×`, and `2×` zoom.
