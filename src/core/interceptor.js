@@ -18,10 +18,9 @@ export function initInterceptor() {
         const clone = response.clone();
         clone.json().then(data => {
           if (!data) return;
-          if (data.me && data.me.map) {
-            store.setCrawler(data.me);
-          } else if (data.data && data.data.me && data.data.me.map) {
-            store.setCrawler(data.data.me);
+          const me = data.me || (data.data && data.data.me);
+          if (me) {
+            store.setCrawler(me);
           }
         }).catch(() => {});
       }
@@ -37,7 +36,7 @@ export function initInterceptor() {
 }
 
 export async function bootstrapState() {
-  if (store.map) return;
+  if (store.map && store.crawler) return;
   try {
     const key = localStorage.getItem('uc-key');
     if (!key) return;
@@ -54,8 +53,9 @@ export async function bootstrapState() {
 
     if (res.ok) {
       const data = await res.json();
-      if (data && data.me && data.me.map) {
-        store.setCrawler(data.me);
+      const me = data && (data.me || (data.data && data.data.me));
+      if (me) {
+        store.setCrawler(me);
       }
     }
   } catch (err) {

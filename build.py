@@ -86,6 +86,7 @@ def build():
     # 2. Read and strip JS modules in dependency order
     files = [
         os.path.join(SRC_DIR, "core", "state.js"),
+        os.path.join(SRC_DIR, "core", "combat.js"),
         os.path.join(SRC_DIR, "core", "interceptor.js"),
         os.path.join(SRC_DIR, "core", "renderer.js"),
         os.path.join(SRC_DIR, "core", "ui.js"),

@@ -10,6 +10,7 @@ class ModStore {
     this.zoom = this.loadPref('zoom', 1); // 1, 2, or 'fit'
     this.mode = this.loadPref('mode', window.innerWidth >= 960 ? 'sidebar' : 'float');
     this.minimized = this.loadPref('minimized', false);
+    this.showInventory = this.loadPref('show-inventory', true);
     this.listeners = new Set();
   }
 
@@ -45,12 +46,18 @@ class ModStore {
   setCrawler(me) {
     if (!me) return;
     this.crawler = me;
-    this.floor = me.floor || 1;
+    this.floor = me.floor || this.floor || 1;
     if (me.map) {
       this.map = me.map;
       this.hero = [me.map.x, me.map.y];
     }
     this.notify('crawler');
+  }
+
+  setShowInventory(show) {
+    this.showInventory = show;
+    this.savePref('show-inventory', show);
+    this.notify('inventory-toggle');
   }
 
   setPin(pos) {

@@ -17,7 +17,8 @@
   position: fixed;
   left: calc(50% + 295px);
   top: 16px;
-  width: 340px;
+  width: 530px;
+  max-width: calc(100vw - (50% + 310px));
   max-height: calc(100vh - 32px);
   display: flex;
   flex-direction: column;
@@ -26,7 +27,11 @@
   border-radius: 4px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
   overflow: hidden;
-  transition: opacity 0.15s ease;
+  transition: width 0.2s ease, opacity 0.15s ease;
+}
+
+#acheron-mod-root.ach-mode-sidebar.ach-hide-inv {
+  width: 320px;
 }
 
 /* Float Mode (HUD / Mobile) */
@@ -34,7 +39,8 @@
   position: fixed;
   right: 16px;
   top: 16px;
-  width: 290px;
+  width: 520px;
+  max-width: calc(100vw - 32px);
   max-height: 85vh;
   display: flex;
   flex-direction: column;
@@ -43,7 +49,11 @@
   border-radius: 4px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
   overflow: hidden;
-  transition: opacity 0.15s ease;
+  transition: width 0.2s ease, opacity 0.15s ease;
+}
+
+#acheron-mod-root.ach-mode-float.ach-hide-inv {
+  width: 290px;
 }
 
 /* Minimized Pill Button */
@@ -81,6 +91,7 @@
   background: var(--grid, #2D2A26);
   border-bottom: 1px solid var(--rock, #3B3834);
   cursor: move;
+  flex-shrink: 0;
 }
 
 .ach-mode-sidebar .ach-header {
@@ -133,6 +144,352 @@
 .ach-btn.ach-active {
   border-color: var(--gold, #E5B13B);
   color: var(--gold, #E5B13B);
+  background: rgba(229, 177, 59, 0.15);
+}
+
+/* Main Content: Flex Row (Left: Inventory Table, Right: Map) */
+.ach-main-content {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  flex: 1;
+  overflow: hidden;
+  background: var(--win, #1E1D1A);
+}
+
+.ach-hide-inv .ach-left-pane {
+  display: none !important;
+}
+
+/* Left Pane: Inventory & Combat Forecast */
+.ach-left-pane {
+  width: 250px;
+  min-width: 230px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--rock, #3B3834);
+  background: var(--win, #1E1D1A);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  max-height: 480px;
+}
+
+.ach-pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: var(--grid, #272522);
+  border-bottom: 1px solid var(--rock, #3B3834);
+}
+
+.ach-pane-title {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--gold, #E5B13B);
+}
+
+.ach-inv-empty {
+  padding: 16px 10px;
+  text-align: center;
+}
+
+.ach-dim {
+  color: var(--ash, #A8A297);
+  font-size: 11px;
+  margin: 4px 0;
+}
+
+/* Quick Stat Bar */
+.ach-inv-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 6px 8px;
+  background: var(--void, #141311);
+  border-bottom: 1px solid var(--rock, #3B3834);
+}
+
+.ach-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.ach-stat-icon {
+  font-size: 11px;
+}
+
+.ach-stat-val {
+  font-weight: bold;
+  color: var(--bone, #ECE5D8);
+  font-size: 11px;
+}
+
+.ach-stat-lbl {
+  font-size: 9px;
+  color: var(--ash, #A8A297);
+  text-transform: uppercase;
+}
+
+/* Inventory Table */
+.ach-inv-table-wrap {
+  overflow-y: auto;
+  max-height: 280px;
+}
+
+.ach-inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.ach-inv-table th {
+  text-align: left;
+  padding: 4px 6px;
+  font-size: 9px;
+  color: var(--ash, #A8A297);
+  background: var(--grid, #252320);
+  border-bottom: 1px solid var(--rock, #3B3834);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ach-inv-table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  vertical-align: middle;
+}
+
+.ach-inv-table tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.col-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ach-item-icon {
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.ach-item-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.col-qty {
+  text-align: center;
+  white-space: nowrap;
+  font-size: 10px;
+  color: var(--bone, #ECE5D8);
+}
+
+.col-effect {
+  font-size: 10px;
+  color: var(--ash, #A8A297);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Badges */
+.ach-badge {
+  display: inline-block;
+  padding: 1px 4px;
+  border-radius: 2px;
+  font-size: 8px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.ach-gear-badge {
+  background: rgba(229, 177, 59, 0.2);
+  color: var(--gold, #E5B13B);
+  border: 1px solid rgba(229, 177, 59, 0.4);
+}
+
+.ach-trinket-badge {
+  background: rgba(155, 89, 182, 0.25);
+  color: #D2B4DE;
+  border: 1px solid rgba(155, 89, 182, 0.4);
+}
+
+.ach-buff-badge {
+  background: rgba(61, 168, 107, 0.25);
+  color: var(--safe-edge, #3DA86B);
+  border: 1px solid rgba(61, 168, 107, 0.4);
+}
+
+/* Combat Forecast Card */
+.ach-combat-card {
+  background: var(--void, #141311);
+  border-bottom: 2px solid var(--rock, #3B3834);
+  padding: 6px 8px;
+}
+
+.ach-combat-header {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.ach-combat-foe {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11px;
+}
+
+.ach-foe-title {
+  color: var(--bone, #ECE5D8);
+  font-size: 11px;
+}
+
+.ach-foe-hp {
+  font-size: 10px;
+  font-weight: bold;
+  color: var(--ash, #A8A297);
+}
+
+.ach-foe-hpbar {
+  width: 100%;
+  height: 5px;
+  background: var(--grid, #2D2A26);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.ach-foe-hpbar i {
+  display: block;
+  height: 100%;
+  background: var(--hurt, #D44638);
+  transition: width 0.2s ease;
+}
+
+.ach-combat-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.ach-tag {
+  font-size: 9px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.ach-tag-reeling {
+  background: rgba(229, 177, 59, 0.25);
+  color: var(--gold, #E5B13B);
+  border: 1px solid var(--gold, #E5B13B);
+}
+
+.ach-tag-guard {
+  background: rgba(90, 140, 255, 0.2);
+  color: #70A1FF;
+  border: 1px solid #70A1FF;
+}
+
+.ach-tag-heavy {
+  background: rgba(224, 49, 49, 0.25);
+  color: var(--hunt, #E03131);
+  border: 1px solid var(--hunt, #E03131);
+}
+
+.ach-tag-gather {
+  background: rgba(230, 126, 34, 0.25);
+  color: #E67E22;
+  border: 1px solid #E67E22;
+}
+
+.ach-tag-feint {
+  background: rgba(155, 89, 182, 0.25);
+  color: #BB8FCE;
+  border: 1px solid #BB8FCE;
+}
+
+.ach-tag-armoured {
+  background: rgba(160, 160, 160, 0.2);
+  color: #DDD;
+  border: 1px solid #888;
+}
+
+.ach-tag-thorny {
+  background: rgba(231, 76, 60, 0.25);
+  color: #E74C3C;
+  border: 1px solid #E74C3C;
+}
+
+/* Combat Table */
+.ach-combat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  margin: 4px 0;
+}
+
+.ach-combat-table th {
+  font-size: 8px;
+  text-transform: uppercase;
+  color: var(--ash, #A8A297);
+  border-bottom: 1px solid var(--rock, #3B3834);
+  padding: 2px 4px;
+  text-align: left;
+}
+
+.ach-combat-table td {
+  padding: 3px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.ach-dmg-val {
+  color: var(--gold, #E5B13B);
+}
+
+.ach-lethal-row {
+  background: rgba(212, 70, 56, 0.15);
+}
+
+.ach-kill-badge {
+  font-weight: bold;
+  color: #FF4757;
+  font-size: 9px;
+  background: rgba(255, 71, 87, 0.2);
+  padding: 1px 3px;
+  border-radius: 2px;
+}
+
+.ach-combat-hint {
+  font-size: 10px;
+  color: var(--gold, #E5B13B);
+  background: rgba(229, 177, 59, 0.1);
+  padding: 4px 6px;
+  border-radius: 3px;
+  border-left: 2px solid var(--gold, #E5B13B);
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+/* Right Pane: Mini-Map */
+.ach-right-pane {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Viewport / Canvas Container */
@@ -146,6 +503,7 @@
   max-height: 380px;
   overflow: auto;
   background: var(--void, #141311);
+  flex: 1;
 }
 
 .ach-viewport canvas {
@@ -165,6 +523,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .ach-measure-clear {
@@ -179,6 +538,7 @@
   border-top: 1px solid var(--rock, #3B3834);
   font-size: 11px;
   background: var(--win, #1E1D1A);
+  flex-shrink: 0;
 }
 
 .ach-legend-summary {
@@ -234,6 +594,21 @@
 .ach-dot-shop { background: #F2C94C; border-radius: 50%; }
 .ach-dot-lock { background: var(--gold, #E5B13B); }
 .ach-dot-fog { background: var(--room, #757067); }
+
+/* In-Game Action Button Damage Annotations */
+.ach-btn-hit-forecast {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 10px;
+  font-weight: bold;
+  color: var(--gold, #E5B13B);
+  letter-spacing: 0.2px;
+}
+
+.ach-btn-hit-forecast.ach-lethal {
+  color: #FF5252;
+  text-shadow: 0 0 6px rgba(255, 82, 82, 0.4);
+}
 
 /* Responsive Adjustments */
 @media (max-width: 959px) {
